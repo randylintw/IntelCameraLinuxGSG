@@ -1,3 +1,15 @@
+apt install cmake
+sudo apt update && sudo apt install libexpat1-dev
+sudo apt install -y \
+  libgstreamer1.0-dev \
+  libgstreamer-plugins-base1.0-dev \
+  gstreamer1.0-vaapi \
+  libva-dev \
+  libva-drm2 \
+  libva-wayland2 \
+  libva-x11-2 \
+  pkg-config
+
 git clone https://github.com/intel/ipu6-camera-bins
 cd ipu6-camera-bins
 git checkout v1.0.1-iot-arl-twl-asl-v6.12
@@ -28,6 +40,7 @@ cd icamerasrc
 git checkout v1.0.1-iot-arl-twl-asl-v6.12
 cd ..
 cp ipu6-camera-hal/build.sh .
+chmod +x build.sh
 ./build.sh -d --board ipu_mtl
 
 cp -r ./out/ipu_mtl/install/etc/* /etc/
